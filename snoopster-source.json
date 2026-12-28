@@ -1,0 +1,35 @@
+{
+  "category:modules": [
+    {
+      "id": "snoopster",
+      "name": "snoopster",
+      "pkg": "com.snoopster.animated",
+      "file": "snoopster.8spine",
+      "download": "snoopster.8spine",
+      "version": "1.0.0",
+      "code": 100,
+      "type": "MODULE",
+      "author": "snoopster",
+      "description": "Apple Music animated album and artist artwork for 8SPINE Animated Covers. Only returns real motion artwork that Apple provides.",
+      "tags": [
+        "APPLE MUSIC",
+        "ANIMATED ARTWORK",
+        "ANIMATED COVERS"
+      ],
+      "featured": false,
+      "trusted": false,
+      "nsfw": false,
+      "size": 11978,
+      "lang": "all",
+      "folder": ".",
+      "sources": [
+        {
+          "name": "snoopster",
+          "lang": "all",
+          "id": "snoopster",
+          "baseUrl": "."
+        }
+      ]
+    }
+  ]
+}
