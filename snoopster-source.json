@@ -9,12 +9,10 @@
       "version": "1.0.0",
       "code": 100,
       "type": "MODULE",
-      "author": "snoopster",
-      "description": "Apple Music animated album and artist artwork for 8SPINE Animated Covers. Only returns real motion artwork that Apple provides.",
+      "author": "snoopy",
+      "description": "poop",
       "tags": [
-        "APPLE MUSIC",
-        "ANIMATED ARTWORK",
-        "ANIMATED COVERS"
+        "Animated Art"
       ],
       "featured": false,
       "trusted": false,
