@@ -1,15 +1,6 @@
 #!/usr/bin/env node
 'use strict';
 
-/*
- * Local verifier for snoopster.8spine. No dependencies.
- *
- *   node verify.js                 # static checks + mocked tests (no network)
- *   node --experimental-fetch verify.js --live   # also calls the real Apple API
- *
- * On Node 18+ global fetch is available without the flag.
- */
-
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -53,7 +44,6 @@ const atobImpl = typeof atob === 'function' ? atob.bind(global) : atobPolyfill;
 const abortControllerImpl = typeof AbortController === 'function' ? AbortController : undefined;
 
 function loadModule(fetchImpl) {
-  // Same shape as 8SPINE's module sandbox: the file is the body of a strict-mode function.
   const factory = new Function(
     'fetch', 'atob', 'setTimeout', 'clearTimeout', 'AbortController',
     '"use strict";\n' + source
@@ -121,7 +111,6 @@ function staticChecks() {
 async function mockTests() {
   section('Mocked tests');
 
-  // 1. Token selection + 401 refresh + headers + caching + variant mapping.
   {
     let tokenScrapes = 0;
     let ampCalls = 0;
@@ -181,7 +170,6 @@ async function mockTests() {
     console.log('token selection, 401 refresh, headers, caching, variants, ID forms OK');
   }
 
-  // 2. Confirmed no-artwork responses are cached; transient failures are not.
   {
     const counts = {};
     async function fetchImpl(url) {
@@ -223,7 +211,6 @@ async function mockTests() {
     console.log('no-artwork caching, 404 caching, transient retry, invalid inputs OK');
   }
 
-  // 3. Token scrape failures are not poisoned.
   {
     let pageCalls = 0;
     async function fetchImpl(url) {
@@ -243,7 +230,6 @@ async function mockTests() {
     console.log('token scrape failure recovery OK');
   }
 
-  // 4. Exact variants and real-variant fallback.
   {
     async function fetchImpl(url) {
       url = String(url);
@@ -265,7 +251,6 @@ async function mockTests() {
     console.log('exact variants + real-variant fallback OK');
   }
 
-  // 5. Invalid country falls back to US; artist mapping and refresh share one token request.
   {
     let pageCalls = 0;
     let bundleCalls = 0;
@@ -303,11 +288,11 @@ async function mockTests() {
       throw new Error('unexpected URL ' + url);
     }
     const mod = loadModule(fetchImpl);
-    // This call uses TOKEN, gets a 401, and starts a gated token refresh.
+
     const first = mod.getAnimatedArtwork('country-test', 'zzz', 'square');
     await new Promise(function (resolve) { setTimeout(resolve, 20); });
     assert.strictEqual(typeof releaseScrape, 'function', 'refresh is pending');
-    // Calls made while the refresh is pending must share that one refresh.
+ 
     const pending = [
       first,
       mod.getAnimatedArtwork('second-album', 'us', 'square'),
