@@ -1,14 +1,3 @@
-/* snoopster - Apple Music animated artwork for 8SPINE Animated Covers
- *
- * Methods used by 8SPINE's AnimatedCoverModuleManager:
- *   getAnimatedArtwork(album, country, variant)  -> HLS URL string or null
- *   getAnimatedArtworkVariants(album, country)   -> { square, tall, foreground }
- *   getAnimatedArtistArtwork(artist, country, variant) -> HLS URL string or null
- *
- * The module reads Apple's own catalog data (extend=editorialVideo) and only
- * returns motion artwork that Apple actually supplies for the requested item.
- */
-
 var API_BASE = 'https://amp-api.music.apple.com/v1/catalog/';
 var WEB_BASE = 'https://music.apple.com';
 var DEFAULT_COUNTRY = 'us';
@@ -333,10 +322,10 @@ async function getAnimatedArtistArtwork(artistId, country, type) {
 return {
   id: 'snoopster',
   name: 'snoopster',
-  author: 'snoopster',
+  author: 'snoopy',
   version: '1.0.0',
-  description: 'Fetches real Apple Music animated album and artist artwork for 8SPINE Animated Covers.',
-  labels: ['APPLE MUSIC', 'ANIMATED ARTWORK', 'ANIMATED COVERS'],
+  description: 'haha poop',
+  labels: ['Animated Artwork'],
   getAnimatedArtwork: getAnimatedArtwork,
   getAnimatedArtworkVariants: getAnimatedArtworkVariants,
   getAnimatedArtistArtwork: getAnimatedArtistArtwork
